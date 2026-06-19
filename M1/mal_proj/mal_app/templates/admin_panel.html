@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block title %}Админ панель{% endblock %}
+
+{% block content %}
+<h1>Админ панель</h1>
+
+<h2>Управление заявками</h2>
+
+{% if applications %}
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Пользователь</th>
+                <th>Вид транспорта</th>
+                <th>Дата начала</th>
+                <th>Оплата</th>
+                <th>Статус</th>
+                <th>Действие</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for app in applications %}
+                <tr>
+                    <td>{{ app.id }}</td>
+                    <td>{{ app.applicant.username }}</td>
+                    <td>{{ app.get_vehicle_display }}</td>
+                    <td>{{ app.start_date }}</td>
+                    <td>{% if app.payment == 'cash' %}Наличные{% else %}Безналичный{% endif %}</td>
+                    <td>
+                        {% if app.status == 'new' %}Новая
+                        {% elif app.status == 'studying' %}Идёт обучение
+                        {% else %}Обучение завершено{% endif %}
+                    </td>
+                    <td>
+                        <form method="post">
+                            {% csrf_token %}
+                            <input type="hidden" name="application_id" value="{{ app.id }}">
+                            <select name="status">
+                                <option value="new" {% if app.status == 'new' %}selected{% endif %}>Новая</option>
+                                <option value="studying" {% if app.status == 'studying' %}selected{% endif %}>Идёт обучение</option>
+                                <option value="completed" {% if app.status == 'completed' %}selected{% endif %}>Обучение завершено</option>
+                            </select>
+                            <button type="submit">Изменить</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    
+    <!-- Пагинация -->
+    {% if applications.has_other_pages %}
+        <div>
+            {% if applications.has_previous %}
+                <a href="?page=1">Первая</a>
+                <a href="?page={{ applications.previous_page_number }}">Назад</a>
+            {% endif %}
+            
+            <span>Страница {{ applications.number }} из {{ applications.paginator.num_pages }}</span>
+            
+            {% if applications.has_next %}
+                <a href="?page={{ applications.next_page_number }}">Вперёд</a>
+                <a href="?page={{ applications.paginator.num_pages }}">Последняя</a>
+            {% endif %}
+        </div>
+    {% endif %}
+    
+    <p>Всего заявок: {{ applications.paginator.count }}</p>
+{% else %}
+    <p>Нет заявок</p>
+{% endif %}
+{% endblock %}

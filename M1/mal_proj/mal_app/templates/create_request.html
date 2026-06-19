@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Запись на обучение{% endblock %}
+
+{% block content %}
+<h1>Запись на обучение</h1>
+
+<form method="post">
+    {% csrf_token %}
+    
+    {% for field in form %}
+        <div>
+            {{ field.label_tag }}
+            {{ field }}
+            {% if field.errors %}
+                <ul>
+                    {% for error in field.errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </div>
+    {% endfor %}
+    
+    <button type="submit">Отправить заявку</button>
+</form>
+{% endblock %}

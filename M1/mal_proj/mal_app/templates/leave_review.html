@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Оставить отзыв{% endblock %}
+
+{% block content %}
+<h1>Оставить отзыв</h1>
+
+<div>
+    <p><strong>Вид транспорта:</strong> {{ application.get_vehicle_display }}</p>
+    <p><strong>Дата начала:</strong> {{ application.start_date }}</p>
+</div>
+
+<form method="post">
+    {% csrf_token %}
+    
+    {% for field in form %}
+        <div>
+            {{ field.label_tag }}
+            {{ field }}
+            {% if field.errors %}
+                <ul>
+                    {% for error in field.errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </div>
+    {% endfor %}
+    
+    <button type="submit">Отправить отзыв</button>
+</form>
+{% endblock %}

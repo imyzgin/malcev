@@ -1,0 +1,201 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация</title>
+    <style>
+        @font-face {
+            font-family: 'PT Sans';
+            src: url('{% static "mal_app/fonts/PTSans-Regular.ttf" %}') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+        }
+        
+        @font-face {
+            font-family: 'PT Sans';
+            src: url('{% static "mal_app/fonts/PTSans-Bold.ttf" %}') format('truetype');
+            font-weight: 700;
+            font-style: normal;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'PT Sans', sans-serif;
+            font-size: 16px;
+            background-color: #f8f9fa;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .auth-container {
+            background-color: #ffffff;
+            border-radius: 8px;
+            border: 1px solid #dee2e6;
+            max-width: 500px;
+            width: 100%;
+            padding: 40px;
+        }
+        
+        .auth-container h2 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #0d47a1;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            color: #0d47a1;
+            margin-bottom: 5px;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            font-family: 'PT Sans', sans-serif;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+        
+        .form-group .help-text {
+            font-size: 12px;
+            font-style: italic;
+            color: #6c757d;
+            display: block;
+            margin-top: 3px;
+        }
+        
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background-color: #007bff;
+            color: #ffffff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: 'PT Sans', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            transition: background-color 0.3s;
+        }
+        
+        .btn-submit:hover {
+            background-color: #0d47a1;
+        }
+        
+        .error-message {
+            color: #dc3545;
+            font-size: 14px;
+            padding: 8px 12px;
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
+        
+        .auth-footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #6c757d;
+        }
+        
+        .auth-footer a {
+            color: #007bff;
+            text-decoration: none;
+            font-weight: 700;
+        }
+        
+        .auth-footer a:hover {
+            color: #0d47a1;
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <h2>Регистрация</h2>
+        
+        {% for key, errors in form.errors.items %}
+            <div class="error-message">{{ errors }}</div>
+        {% endfor %}
+        
+        <form method="post">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                {{ form.username.label }}<br>
+                {{ form.username }}
+                {% if form.username.help_text %}
+                    <span class="help-text">{{ form.username.help_text }}</span>
+                {% endif %}
+            </div>
+            
+            <div class="form-group">
+                {{ form.fullname.label }}<br>
+                {{ form.fullname }}
+            </div>
+            
+            <div class="form-group">
+                {{ form.birthdate.label }}<br>
+                {{ form.birthdate }}
+            </div>
+            
+            <div class="form-group">
+                {{ form.phone.label }}<br>
+                {{ form.phone }}
+            </div>
+            
+            <div class="form-group">
+                {{ form.email.label }}<br>
+                {{ form.email }}
+            </div>
+            
+            <div class="form-group">
+                {{ form.pass1.label }}<br>
+                {{ form.pass1 }}
+                {% if form.pass1.help_text %}
+                    <span class="help-text">{{ form.pass1.help_text }}</span>
+                {% endif %}
+            </div>
+            
+            <div class="form-group">
+                {{ form.pass2.label }}<br>
+                {{ form.pass2 }}
+                {% if form.pass2.help_text %}
+                    <span class="help-text">{{ form.pass2.help_text }}</span>
+                {% endif %}
+            </div>
+            
+            <button type="submit" class="btn-submit">Зарегистрироваться</button>
+        </form>
+        
+        <div class="auth-footer">
+            <p>Уже есть аккаунт? <a href="{% url 'login' %}">Войти</a></p>
+        </div>
+    </div>
+</body>
+</html>

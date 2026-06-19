@@ -1,0 +1,231 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход</title>
+    <style>
+        @font-face {
+            font-family: 'PT Sans';
+            src: url('{% static "mal_app/fonts/PTSans-Regular.ttf" %}') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+        }
+        
+        @font-face {
+            font-family: 'PT Sans';
+            src: url('{% static "mal_app/fonts/PTSans-Bold.ttf" %}') format('truetype');
+            font-weight: 700;
+            font-style: normal;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'PT Sans', sans-serif;
+            font-size: 16px;
+            background: linear-gradient(135deg, #e8f0fe 0%, #f8f9fa 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .login-wrapper {
+            display: flex;
+            max-width: 900px;
+            width: 100%;
+            background-color: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+            overflow: hidden;
+        }
+        
+        .login-left {
+            flex: 0 0 45%;
+            background: #0d47a1;
+            padding: 50px 35px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .login-left h1 {
+            color: #ffffff;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .login-left p {
+            color: rgba(255,255,255,0.8);
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        
+        .login-left .brand {
+            margin-top: 30px;
+        }
+        
+        .login-left .brand span {
+            display: block;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 22px;
+        }
+        
+        .login-right {
+            flex: 1;
+            padding: 45px 40px;
+        }
+        
+        .login-right h2 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #0d47a1;
+            margin-bottom: 8px;
+        }
+        
+        .login-right .subtitle {
+            color: #6c757d;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+        
+        .form-group {
+            margin-bottom: 18px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            color: #0d47a1;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-family: 'PT Sans', sans-serif;
+            font-size: 16px;
+            transition: border-color 0.3s;
+            background-color: #f8f9fa;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #007bff;
+            background-color: #ffffff;
+        }
+        
+        .btn-login {
+            width: 100%;
+            padding: 14px;
+            background-color: #0d47a1;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'PT Sans', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            transition: background-color 0.3s;
+            margin-top: 5px;
+        }
+        
+        .btn-login:hover {
+            background-color: #002171;
+        }
+        
+        .error-message {
+            color: #dc3545;
+            font-size: 14px;
+            padding: 10px 15px;
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .login-footer {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 15px;
+            color: #6c757d;
+        }
+        
+        .login-footer a {
+            color: #0d47a1;
+            text-decoration: none;
+            font-weight: 700;
+        }
+        
+        .login-footer a:hover {
+            text-decoration: underline;
+        }
+        
+        .features {
+            margin-top: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .features span {
+            color: rgba(255,255,255,0.85);
+            font-size: 14px;
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="login-wrapper">
+        <div class="login-left">
+            <h1>Пассажирам.РФ</h1>
+            <p>Образовательный портал для водителей пассажирского транспорта</p>
+            <div class="features">
+                <span>Обучение на автобус, электробус, трамвай</span>
+                <span>Онлайн-запись на курсы</span>
+                <span>Опытные инструкторы</span>
+            </div>
+            <div class="brand">
+                <span>Водитель — профессия будущего</span>
+            </div>
+        </div>
+        <div class="login-right">
+            <h2>Добро пожаловать</h2>
+            <p class="subtitle">Войдите в свой аккаунт, чтобы продолжить</p>
+            
+            {% for key, errors in form.errors.items %}
+                <div class="error-message">{{ errors }}</div>
+            {% endfor %}
+            
+            <form action="{% url 'login' %}" method="post">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label>{{ form.username.label }}</label>
+                    {{ form.username }}
+                </div>
+                <div class="form-group">
+                    <label>{{ form.password.label }}</label>
+                    {{ form.password }}
+                </div>
+                <input type="hidden" name="next" value="{{ next }}">
+                <button type="submit" class="btn-login">Войти в систему</button>
+            </form>
+            
+            <div class="login-footer">
+                <p>Ещё нет аккаунта? <a href="{% url 'register' %}">Зарегистрироваться</a></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,6 @@
+Запуск:
+
+Выбрать папку M1 или M2. Выгрузить на рабочий стол. 
+cd M1
+cd sag_proj
+python manage.py runserver

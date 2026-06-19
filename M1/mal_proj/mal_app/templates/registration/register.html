@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация</title>
+</head>
+<body>
+    <h2>Регистрация</h2>
+    
+    {% for key, errors in form.errors.items %}
+        <p style="color: red;">{{ errors }}</p>
+    {% endfor %}
+    
+    <form method="post">
+        {% csrf_token %}
+        
+        <div>
+            {{ form.username.label }}<br>
+            {{ form.username }}
+            {% if form.username.help_text %}
+                <small>{{ form.username.help_text }}</small>
+            {% endif %}
+        </div>
+        
+        <div>
+            {{ form.fullname.label }}<br>
+            {{ form.fullname }}
+        </div>
+        
+        <div>
+            {{ form.birthdate.label }}<br>
+            {{ form.birthdate }}
+        </div>
+        
+        <div>
+            {{ form.phone.label }}<br>
+            {{ form.phone }}
+        </div>
+        
+        <div>
+            {{ form.email.label }}<br>
+            {{ form.email }}
+        </div>
+        
+        <div>
+            {{ form.pass1.label }}<br>
+            {{ form.pass1 }}
+            {% if form.pass1.help_text %}
+                <small>{{ form.pass1.help_text }}</small>
+            {% endif %}
+        </div>
+        
+        <div>
+            {{ form.pass2.label }}<br>
+            {{ form.pass2 }}
+            {% if form.pass2.help_text %}
+                <small>{{ form.pass2.help_text }}</small>
+            {% endif %}
+        </div>
+        
+        <button type="submit">Зарегистрироваться</button>
+    </form>
+    
+    <p>Уже есть аккаунт? <a href="{% url 'login' %}">Войти</a></p>
+</body>
+</html>

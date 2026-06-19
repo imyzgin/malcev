@@ -1,0 +1,164 @@
+{% extends 'base.html' %}
+
+{% block title %}Админ панель{% endblock %}
+
+{% block content %}
+<style>
+    .admin-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+    
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background-color: #ffffff;
+        border: 1px solid #dee2e6;
+    }
+    
+    table th {
+        background-color: #f8f9fa;
+        padding: 12px 15px;
+        text-align: left;
+        font-weight: 700;
+        border-bottom: 2px solid #dee2e6;
+    }
+    
+    table td {
+        padding: 10px 15px;
+        border-bottom: 1px solid #f0f0f0;
+    }
+    
+    table select {
+        padding: 6px 10px;
+        border: 1px solid #ced4da;
+        border-radius: 4px;
+        font-family: 'PT Sans', sans-serif;
+        font-size: 14px;
+    }
+    
+    table .btn-small {
+        padding: 6px 12px;
+        background-color: #007bff;
+        color: #ffffff;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-family: 'PT Sans', sans-serif;
+        font-size: 14px;
+        transition: background-color 0.3s;
+    }
+    
+    table .btn-small:hover {
+        background-color: #0d47a1;
+    }
+    
+    .status-new { color: #ff6600; font-weight: 700; }
+    .status-studying { color: #007bff; font-weight: 700; }
+    .status-completed { color: #28a745; font-weight: 700; }
+    
+    .pagination {
+        margin: 20px 0;
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+    }
+    
+    .pagination a, .pagination span {
+        padding: 8px 12px;
+        border: 1px solid #dee2e6;
+        background-color: #ffffff;
+        text-decoration: none;
+        color: #007bff;
+        border-radius: 4px;
+        transition: background-color 0.3s;
+    }
+    
+    .pagination a:hover {
+        background-color: #f8f9fa;
+    }
+    
+    .pagination .current {
+        background-color: #007bff;
+        color: #ffffff;
+        border-color: #007bff;
+    }
+    
+    .total-count {
+        text-align: center;
+        color: #6c757d;
+        font-size: 14px;
+        margin-top: 15px;
+    }
+</style>
+
+<div class="admin-header">
+    <h1>Админ панель</h1>
+</div>
+
+<h2>Управление заявками</h2>
+
+{% if applications %}
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Пользователь</th>
+                <th>Транспорт</th>
+                <th>Дата начала</th>
+                <th>Оплата</th>
+                <th>Статус</th>
+                <th>Действие</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for app in applications %}
+                <tr>
+                    <td>{{ app.id }}</td>
+                    <td>{{ app.applicant.username }}</td>
+                    <td>{{ app.get_vehicle_display }}</td>
+                    <td>{{ app.start_date }}</td>
+                    <td>{% if app.payment == 'cash' %}Наличные{% else %}Безналичный{% endif %}</td>
+                    <td class="status-{{ app.status }}">
+                        {% if app.status == 'new' %}Новая
+                        {% elif app.status == 'studying' %}Идёт обучение
+                        {% else %}Обучение завершено{% endif %}
+                    </td>
+                    <td>
+                        <form method="post" style="display: flex; gap: 5px;">
+                            {% csrf_token %}
+                            <input type="hidden" name="application_id" value="{{ app.id }}">
+                            <select name="status">
+                                <option value="new" {% if app.status == 'new' %}selected{% endif %}>Новая</option>
+                                <option value="studying" {% if app.status == 'studying' %}selected{% endif %}>Идёт обучение</option>
+                                <option value="completed" {% if app.status == 'completed' %}selected{% endif %}>Обучение завершено</option>
+                            </select>
+                            <button type="submit" class="btn-small">Изменить</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    
+    {% if applications.has_other_pages %}
+        <div class="pagination">
+            {% if applications.has_previous %}
+                <a href="?page={{ applications.previous_page_number }}">Назад</a>
+            {% endif %}
+            
+            <span class="current">Страница {{ applications.number }} из {{ applications.paginator.num_pages }}</span>
+            
+            {% if applications.has_next %}
+                <a href="?page={{ applications.next_page_number }}">Вперёд</a>
+            {% endif %}
+        </div>
+    {% endif %}
+    
+    <p class="total-count">Всего заявок: {{ applications.paginator.count }}</p>
+{% else %}
+    <p>Нет заявок</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,17 @@
+<header>
+    <nav>
+        <a href="{% url 'home' %}">Главная</a>
+        {% if user.is_authenticated %}
+            | <a href="{% url 'create_request' %}">Заявка</a>
+            | <a href="{% url 'my_requests' %}">Мои заявки</a>
+            {% if user.is_staff %}
+                | <a href="{% url 'admin_panel' %}">Админка</a>
+            {% endif %}
+            | <span>{{ user.username }}</span> |
+            <a href="{% url 'logout' %}">Выйти</a>
+        {% else %}
+            | <a href="{% url 'login' %}">Вход</a> |
+            <a href="{% url 'register' %}">Регистрация</a>
+        {% endif %}
+    </nav>
+</header>

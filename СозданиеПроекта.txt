@@ -1,0 +1,17 @@
+________________________
+cd путь_к_папке_с_работой
+python -m venv .venv
+.\.venv\Scripts\activate
+pip install django
+_________________________
+Либо сразу с django-admin
+django-admin startproject название_проекта
+cd mal_proj
+python manage.py startapp название_приложения
+python manage.py makemigrations
+python manage.py migrate
+python manage.py createsuperuser
+Admin26
+Demo20
+
+python manage.py runserver

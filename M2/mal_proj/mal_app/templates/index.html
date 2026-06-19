@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+<style>
+    .welcome {
+        background-color: #ffffff;
+        padding: 30px;
+        border-radius: 8px;
+        border: 1px solid #dee2e6;
+        margin-bottom: 30px;
+    }
+    
+    .welcome h1 {
+        margin-bottom: 10px;
+    }
+    
+    .welcome p {
+        font-size: 18px;
+        color: #6c757d;
+    }
+    
+    .categories {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        margin: 20px 0;
+    }
+    
+    .category-item {
+        background-color: #ffffff;
+        padding: 20px;
+        border-radius: 8px;
+        border: 1px solid #dee2e6;
+        text-align: center;
+        font-weight: 700;
+        color: #0d47a1;
+        font-size: 18px;
+    }
+    
+    .category-item:hover {
+        border-color: #007bff;
+        background-color: #f8f9fa;
+    }
+    
+    .steps {
+        background-color: #ffffff;
+        padding: 25px;
+        border-radius: 8px;
+        border: 1px solid #dee2e6;
+        margin-top: 20px;
+    }
+    
+    .steps ul {
+        list-style: none;
+        padding: 0;
+    }
+    
+    .steps li {
+        padding: 10px 0;
+        border-bottom: 1px solid #f0f0f0;
+        font-size: 16px;
+    }
+    
+    .steps li:last-child {
+        border-bottom: none;
+    }
+    
+    .steps .step-number {
+        display: inline-block;
+        background-color: #007bff;
+        color: #ffffff;
+        width: 28px;
+        height: 28px;
+        text-align: center;
+        line-height: 28px;
+        border-radius: 50%;
+        margin-right: 10px;
+        font-weight: 700;
+        font-size: 14px;
+    }
+    
+</style>
+
+<div class="welcome">
+    <h1>Добро пожаловать на портал Пассажирам.РФ</h1>
+    <p>Образовательный портал для будущих водителей пассажирского транспорта.</p>
+</div>
+
+<h2>Доступные категории обучения</h2>
+<div class="categories">
+    <div class="category-item">Автобус</div>
+    <div class="category-item">Электробус</div>
+    <div class="category-item">Трамвай</div>
+</div>
+
+<div class="steps">
+    <h2>Как записаться на обучение?</h2>
+    <ul>
+        <li><span class="step-number">1</span> Пройдите регистрацию на портале</li>
+        <li><span class="step-number">2</span> Создайте заявку на выбранный курс</li>
+        <li><span class="step-number">3</span> Ожидайте проверки заявки администратором</li>
+        <li><span class="step-number">4</span> Получите подтверждение и приступайте к занятиям</li>
+    </ul>
+</div>
+{% endblock %}

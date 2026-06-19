@@ -1,0 +1,55 @@
+{% load static %}
+<footer>
+    <div class="footer-content">
+        <div class="social-icon">
+            <a href="#" target="_blank">
+                <img src="{% static 'images/social.png' %}" alt="Социальные сети" height="80">
+            </a>
+        </div>
+        <p>Пассажирам.РФ &copy; 2026</p>
+    </div>
+</footer>
+
+<style>
+    footer {
+        background-color: #ffffff;
+        padding: 20px;
+        border-top: 3px solid #007bff;
+        margin-top: 30px;
+    }
+    
+    .footer-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .footer-content p {
+        font-size: 14px;
+        color: #6c757d;
+    }
+    
+    .social-icon {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+    }
+    
+    .social-icon a {
+        display: inline-block;
+        transition: transform 0.3s;
+    }
+    
+    .social-icon a:hover {
+        transform: scale(1.1);
+    }
+    
+    .social-icon img {
+        display: block;
+        height: 80px;
+        width: auto;
+    }
+</style>

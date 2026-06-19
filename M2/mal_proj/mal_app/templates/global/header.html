@@ -1,0 +1,93 @@
+{% load static %}
+<header>
+    <div class="header-container">
+        <div class="logo">
+            <a href="{% url 'home' %}">
+                <img src="{% static 'images/logo.png' %}" alt="Пассажирам.РФ" height="40">
+                <span>Пассажирам.РФ</span>
+            </a>
+        </div>
+        <nav>
+            <a href="{% url 'home' %}">Главная</a>
+            {% if user.is_authenticated %}
+                <a href="{% url 'create_request' %}">Заявка</a>
+                <a href="{% url 'my_requests' %}">Мои заявки</a>
+                {% if user.is_staff %}
+                    <a href="{% url 'admin_panel' %}">Админка</a>
+                {% endif %}
+                <span class="user-name">{{ user.username }}</span>
+                <a href="{% url 'logout' %}">Выйти</a>
+            {% else %}
+                <a href="{% url 'login' %}">Вход</a>
+                <a href="{% url 'register' %}">Регистрация</a>
+            {% endif %}
+        </nav>
+    </div>
+</header>
+
+<style>
+    header {
+        background-color: #ffffff;
+        padding: 12px 20px;
+        border-bottom: 3px solid #007bff;
+    }
+    
+    .header-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    
+    .logo a {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        text-decoration: none;
+    }
+    
+    .logo img {
+        display: block;
+        height: 40px;
+        width: auto;
+    }
+    
+    .logo span {
+        font-size: 22px;
+        font-weight: 700;
+        color: #0d47a1;
+    }
+    
+    .logo a:hover span {
+        color: #007bff;
+    }
+    
+    nav {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+    
+    nav a {
+        color: #6c757d;
+        text-decoration: none;
+        font-size: 16px;
+        padding: 8px 12px;
+        border-radius: 4px;
+        transition: background-color 0.3s, color 0.3s;
+    }
+    
+    nav a:hover {
+        background-color: #007bff;
+        color: #ffffff;
+    }
+    
+    nav .user-name {
+        color: #0d47a1;
+        font-weight: 700;
+        padding: 5px 8px;
+    }
+    
+</style>

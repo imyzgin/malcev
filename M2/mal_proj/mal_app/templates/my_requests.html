@@ -1,0 +1,150 @@
+{% extends 'base.html' %}
+
+{% block title %}Мои заявки{% endblock %}
+
+{% block content %}
+<style>
+    h1 {
+        font-size: 36px;
+        font-weight: 700;
+        color: #0d47a1;
+        margin-bottom: 25px;
+    }
+    
+    .request-item {
+        background-color: #ffffff;
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 15px;
+    }
+    
+    .request-item p {
+        margin: 8px 0;
+        font-size: 16px;
+        color: #333333;
+    }
+    
+    .request-item strong {
+        color: #0d47a1;
+        font-weight: 700;
+    }
+    
+    .request-item .btn {
+        display: inline-block;
+        padding: 8px 20px;
+        background-color: #007bff;
+        color: #ffffff;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-family: 'PT Sans', sans-serif;
+        font-size: 15px;
+        text-decoration: none;
+        margin-top: 10px;
+        transition: background-color 0.3s;
+    }
+    
+    .request-item .btn:hover {
+        background-color: #0d47a1;
+    }
+    
+    .review-done {
+        display: inline-block;
+        margin-top: 10px;
+        color: #6c757d;
+        font-size: 15px;
+    }
+    
+    .empty-state {
+        background-color: #ffffff;
+        padding: 40px;
+        border-radius: 8px;
+        border: 1px solid #dee2e6;
+        text-align: center;
+    }
+    
+    .empty-state p {
+        font-size: 18px;
+        color: #6c757d;
+        margin-bottom: 15px;
+    }
+    
+    .empty-state .btn {
+        display: inline-block;
+        padding: 10px 25px;
+        background-color: #007bff;
+        color: #ffffff;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-family: 'PT Sans', sans-serif;
+        font-size: 16px;
+        text-decoration: none;
+        transition: background-color 0.3s;
+    }
+    
+    .empty-state .btn:hover {
+        background-color: #0d47a1;
+    }
+    
+    .messages {
+        padding: 10px 15px;
+        margin-bottom: 15px;
+        border-radius: 4px;
+    }
+    
+    .messages.success {
+        background-color: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+    }
+    
+    .messages.error {
+        background-color: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+    }
+</style>
+
+<h1>Мои заявки</h1>
+
+{% if messages %}
+    {% for message in messages %}
+        <div class="messages {{ message.tags }}">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+
+{% if applications %}
+    {% for app in applications %}
+        <div class="request-item">
+            <p><strong>Вид транспорта:</strong> {{ app.get_vehicle_display }}</p>
+            <p><strong>Дата начала:</strong> {{ app.start_date|date:"j E Y г." }}</p>
+            <p><strong>Способ оплаты:</strong> 
+                {% if app.payment == 'cash' %}Наличные{% else %}Безналичный{% endif %}
+            </p>
+            <p><strong>Статус:</strong> 
+                {% if app.status == 'new' %}Новая
+                {% elif app.status == 'studying' %}Идёт обучение
+                {% else %}Обучение завершено{% endif %}
+            </p>
+            <p><strong>Создана:</strong> {{ app.created|date:"d.m.Y H:i" }}</p>
+            
+            {% if app.status == 'completed' %}
+                {% if not app.feedback %}
+                    <a href="{% url 'leave_review' app.id %}" class="btn">Оставить отзыв</a>
+                {% else %}
+                    <span class="review-done">Отзыв оставлен</span>
+                {% endif %}
+            {% endif %}
+        </div>
+    {% endfor %}
+{% else %}
+    <div class="empty-state">
+        <p>У вас пока нет заявок</p>
+        <a href="{% url 'create_request' %}" class="btn">Записаться на обучение</a>
+    </div>
+{% endif %}
+{% endblock %}
